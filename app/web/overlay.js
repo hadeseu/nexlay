@@ -1,4 +1,4 @@
-// Läuft in OBS als Browser-Quelle. Zeigt die Live-Szene und reagiert auf Chat und Alerts.
+// Nexlay – läuft in OBS als Browser-Quelle. Zeigt die Live-Szene und reagiert auf Chat und Alerts.
 (function () {
   const stage = document.getElementById('stage');
   const params = new URLSearchParams(location.search);
@@ -58,23 +58,9 @@
     renderType('alert');
     if (!alert) return;
     const w = alertWidget();
-    if (w && w.p.sound) chime(w.p.volume / 100, alert.kind);
+    if (w) OW.playSound(w.p.sound, w.p.volume);
     alertTimer = setTimeout(() => { alert = null; renderType('alert'); setTimeout(nextAlert, 400); }, (w ? w.p.duration : 6) * 1000);
   }
-  let ac = null;
-  function chime(vol, kind) {
-    try {
-      ac = ac || new AudioContext();
-      const notes = { follow: [660, 880, 1320], sub: [523, 659, 784, 1047], raid: [392, 523, 659, 784, 1047], bits: [988, 1319, 1568] }[kind] || [660, 880];
-      notes.forEach((f, i) => {
-        const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .09;
-        o.type = 'triangle'; o.frequency.value = f;
-        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.25 * vol, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + .5);
-        o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .55);
-      });
-    } catch (e) { /* Ton ist optional */ }
-  }
-
   /* ---------- Twitch-Chat (anonym, ohne Login) ---------- */
   let ws = null, wsRetry = 0;
   function connectTwitch() {
@@ -128,6 +114,7 @@
   es.addEventListener('state', e => {
     S = JSON.parse(e.data);
     if (!S) return;
+    OW.setAssets(S.assets);
     const ch = String((S.twitch && S.twitch.channel) || '').toLowerCase().replace(/[^a-z0-9_]/g, '');
     if (ch !== channel) { channel = ch; chat = []; connectTwitch(); }
     renderAll();

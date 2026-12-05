@@ -1,9 +1,9 @@
 {
-  "name": "overlay-studio",
-  "productName": "Overlay Studio",
-  "version": "0.2.0",
-  "description": "Stream-Overlays bauen und in OBS nutzen",
+  "name": "nexlay",
+  "productName": "Nexlay",
+  "version": "0.3.0",
+  "description": "Nexlay – Stream-Overlays bauen und in OBS nutzen",
   "main": "boot.js",
-  "updateRepo": "hadeseu/overlay-studio",
+  "updateRepo": "hadeseu/nexlay",
   "private": true
 }

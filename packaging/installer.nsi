@@ -1,11 +1,11 @@
-; Installer für Overlay Studio: installiert ohne Admin-Rechte,
-; legt Symbole auf Desktop und im Startmenü an und startet die App.
+; Nexlay Installer: installiert ohne Admin-Rechte, legt Symbole auf Desktop
+; und im Startmenü an, räumt die alte "Overlay Studio"-Version weg und startet die App.
 Unicode true
 !include "MUI2.nsh"
 
-!define APPNAME "Overlay Studio"
-!define EXE "Overlay Studio.exe"
-!define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\OverlayStudio"
+!define APPNAME "Nexlay"
+!define EXE "Nexlay.exe"
+!define UNKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Nexlay"
 
 Name "${APPNAME}"
 OutFile "${OUT}"
@@ -23,9 +23,9 @@ VIAddVersionKey /LANG=1031 "ProductVersion" "${VER}"
 !define MUI_ICON "${ICON}"
 !define MUI_UNICON "${ICON}"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\${EXE}"
-!define MUI_FINISHPAGE_RUN_TEXT "Overlay Studio jetzt starten"
+!define MUI_FINISHPAGE_RUN_TEXT "Nexlay jetzt starten"
 !define MUI_FINISHPAGE_TITLE "Fertig!"
-!define MUI_FINISHPAGE_TEXT "Overlay Studio ist installiert. Du findest es ab jetzt auf deinem Desktop und im Startmenü."
+!define MUI_FINISHPAGE_TEXT "Nexlay ist installiert. Du findest es ab jetzt auf deinem Desktop und im Startmenü."
 
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
@@ -36,6 +36,7 @@ VIAddVersionKey /LANG=1031 "ProductVersion" "${VER}"
 Section "Install"
   ; Läuft die App noch, wird sie zum Aktualisieren geschlossen
   nsExec::Exec 'taskkill /F /IM "${EXE}"'
+  nsExec::Exec 'taskkill /F /IM "Overlay Studio.exe"'
   Sleep 800
   RMDir /r "$INSTDIR"
   SetOutPath "$INSTDIR"
@@ -53,6 +54,12 @@ Section "Install"
   WriteRegStr HKCU "${UNKEY}" "UninstallString" '"$INSTDIR\Deinstallieren.exe"'
   WriteRegDWORD HKCU "${UNKEY}" "NoModify" 1
   WriteRegDWORD HKCU "${UNKEY}" "NoRepair" 1
+
+  ; alte Version "Overlay Studio" entfernen (das Projekt übernimmt Nexlay beim ersten Start)
+  Delete "$DESKTOP\Overlay Studio.lnk"
+  Delete "$SMPROGRAMS\Overlay Studio.lnk"
+  RMDir /r "$LOCALAPPDATA\Programs\Overlay Studio"
+  DeleteRegKey HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\OverlayStudio"
 SectionEnd
 
 Section "Uninstall"

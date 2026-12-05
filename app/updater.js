@@ -11,7 +11,7 @@ function createUpdater({ userData, appDir }) {
   const enabled = /^[\w.-]+\/[\w.-]+$/.test(repo);
   // OVERLAY_UPDATE_API nur zum Testen mit einem nachgestellten GitHub
   const api = process.env.OVERLAY_UPDATE_API || 'https://api.github.com';
-  const headers = { 'User-Agent': 'OverlayStudio-Updater', Accept: 'application/vnd.github+json' };
+  const headers = { 'User-Agent': 'Nexlay-Updater', Accept: 'application/vnd.github+json' };
   let busy = false;
 
   async function latestRelease() {

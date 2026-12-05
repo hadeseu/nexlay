@@ -1,14 +1,15 @@
-OVERLAY STUDIO
+NEXLAY
 
 1. Diesen Ordner irgendwo hin entpacken, z. B. in Dokumente.
-2. "Overlay Studio.exe" doppelklicken.
+   (Einfacher: Nexlay-Setup.exe nehmen, das legt alles automatisch an.)
+2. "Nexlay.exe" doppelklicken.
    Windows warnt evtl. ("Der Computer wurde durch Windows geschuetzt"),
    weil das Programm nicht signiert ist: "Weitere Informationen" -> "Trotzdem ausfuehren".
 3. In OBS: Quellen -> + -> Browser -> Link aus der App einfuegen, Breite 1920, Hoehe 1080.
-4. Overlay Studio waehrend des Streams offen lassen.
+4. Nexlay waehrend des Streams offen lassen.
 
 Updates: Wenn es eine neue Version gibt, erscheint oben in der App
 ein gruener Knopf "Update installieren".
 
-Dein Projekt wird automatisch gespeichert in:
-%APPDATA%\Overlay Studio\projekt.json
+Dein Projekt und deine Dateien liegen in:
+%APPDATA%\Nexlay\
