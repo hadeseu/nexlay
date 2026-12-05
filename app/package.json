@@ -4,6 +4,6 @@
   "version": "0.2.0",
   "description": "Stream-Overlays bauen und in OBS nutzen",
   "main": "boot.js",
-  "updateRepo": "",
+  "updateRepo": "hadeseu/overlay-studio",
   "private": true
 }
