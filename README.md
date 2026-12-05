@@ -4,7 +4,7 @@ Desktop-App für Windows, mit der man Stream-Overlays per Drag-and-drop baut und
 
 ## Herunterladen
 
-Die neueste Version liegt unter **Releases** als `Overlay-Studio-Windows.zip`. Entpacken, `Overlay Studio.exe` starten.
+Die neueste Version liegt unter **Releases** als `Overlay-Studio-Setup.exe`. Doppelklicken, fertig: Die App landet ohne Admin-Rechte in `%LOCALAPPDATA%\Programs\Overlay Studio`, mit Symbol auf Desktop und im Startmenü. `Overlay-Studio-Windows.zip` ist dieselbe App zum Entpacken ohne Installation.
 Danach aktualisiert sich die App selbst: Bei einer neuen Version erscheint oben ein grüner Knopf „Update installieren“.
 
 ## Wie Updates funktionieren

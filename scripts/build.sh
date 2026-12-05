@@ -19,10 +19,18 @@ rm -f "$W/resources/default_app.asar"
 cp -r dist/app "$W/resources/app"
 cp packaging/SO-GEHTS.txt "$W/SO GEHTS.txt"
 (cd dist/win && zip -qr -9 ../Overlay-Studio-Windows.zip "Overlay Studio")
+
+# Installer: eine Setup.exe, die Desktop- und Startmenü-Symbol anlegt
+V=$(node -p "require('./app/package.json').version")
+if command -v makensis > /dev/null; then
+  rm -f "$W/SO GEHTS.txt"
+  makensis -V2 -DVER="$V" -DSRC="$PWD/$W" -DOUT="$PWD/dist/Overlay-Studio-Setup.exe" -DICON="$PWD/packaging/icon.ico" packaging/installer.nsi
+else
+  echo "makensis fehlt, Installer wird übersprungen" >&2
+fi
 rm -rf dist/win dist/app
 
 # Versionshinweise aus CHANGELOG.md
-V=$(node -p "require('./app/package.json').version")
 awk -v v="## $V" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > dist/notes.md
 [ -s dist/notes.md ] || echo "Neue Version $V" > dist/notes.md
 ls -la dist

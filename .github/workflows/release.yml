@@ -38,6 +38,10 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Installer-Werkzeug installieren
+        if: steps.exists.outputs.skip == 'false'
+        run: sudo apt-get update && sudo apt-get install -y nsis
+
       - name: Bauen
         if: steps.exists.outputs.skip == 'false'
         run: bash scripts/build.sh
@@ -46,5 +50,5 @@ jobs:
         if: steps.exists.outputs.skip == 'false'
         run: |
           V="${{ steps.v.outputs.version }}"
-          gh release create "v$V" dist/app-bundle.json dist/Overlay-Studio-Windows.zip \
+          gh release create "v$V" dist/Overlay-Studio-Setup.exe dist/app-bundle.json dist/Overlay-Studio-Windows.zip \
             --title "Overlay Studio $V" --notes-file dist/notes.md --target "$GITHUB_SHA"

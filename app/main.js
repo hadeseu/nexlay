@@ -30,6 +30,7 @@ if (!app.requestSingleInstanceLock()) {
     win = new BrowserWindow({
       width: 1440, height: 900, minWidth: 1100, minHeight: 680,
       backgroundColor: '#0d0e13', title: 'Overlay Studio', autoHideMenuBar: true,
+      icon: path.join(__dirname, 'icon.ico'),
       webPreferences: { contextIsolation: true, sandbox: true }
     });
     win.loadURL(`http://127.0.0.1:${port}/`);
