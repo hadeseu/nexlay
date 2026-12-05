@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlay Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;700;900&family=Orbitron:wght@500;700;900&family=Permanent+Marker&family=Press+Start+2P&family=Rubik:wght@500;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/overlay.css">
+<link rel="stylesheet" href="/editor.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo"></span>Overlay Studio <button id="ver" class="ver" type="button" title="Nach Updates suchen">…</button></div>
+  <nav class="scenes" id="scenes" aria-label="Szenen"></nav>
+  <div class="top-actions">
+    <button id="updateBtn" class="update" type="button" hidden>Update installieren</button>
+    <button id="undo" class="icon" type="button" title="Rückgängig (Strg+Z)" aria-label="Rückgängig">↶</button>
+    <button id="redo" class="icon" type="button" title="Wiederholen (Strg+Y)" aria-label="Wiederholen">↷</button>
+    <div class="split">
+      <select id="alertKind" aria-label="Art des Test-Alerts">
+        <option value="follow">Follower</option><option value="sub">Abo</option>
+        <option value="raid">Raid</option><option value="bits">Bits</option>
+      </select>
+      <button id="testAlert" type="button">Test-Alert</button>
+    </div>
+    <button id="copyObs" class="primary" type="button">OBS-Link kopieren</button>
+  </div>
+</header>
+
+<main class="main">
+  <aside class="left">
+    <div class="tabs" role="tablist">
+      <button class="tab on" data-tab="blocks" type="button" role="tab">Bausteine</button>
+      <button class="tab" data-tab="packs" type="button" role="tab">Vorlagen</button>
+    </div>
+    <section id="tab-blocks" class="tabpane">
+      <div class="addgrid" id="addgrid"></div>
+      <h3>Ebenen <small>oben = vorne</small></h3>
+      <ul class="layers" id="layers"></ul>
+    </section>
+    <section id="tab-packs" class="tabpane" hidden>
+      <p class="note">Ein Paket ersetzt alle Szenen durch vier fertige: Startet gleich, Live, Pause und Ende.</p>
+      <div id="packs" class="packs"></div>
+      <h3>Eigene Pakete</h3>
+      <p class="note">Speichere dein Design als Datei, um es zu teilen oder zu verkaufen.</p>
+      <div class="row2">
+        <button id="exportPack" type="button">Exportieren</button>
+        <label class="btn" for="importPack">Importieren</label>
+        <input id="importPack" type="file" accept=".json,application/json" hidden>
+      </div>
+    </section>
+  </aside>
+
+  <section class="center">
+    <div class="viewport" id="viewport">
+      <div class="stage-wrap" id="stageWrap">
+        <div class="stage" id="stage"></div>
+        <div class="guide v" id="gv"></div>
+        <div class="guide h" id="gh"></div>
+      </div>
+    </div>
+    <div class="hintbar">
+      <span>Ziehen zum Verschieben · Ecken für Größe · Shift hält Seitenverhältnis · Alt ohne Einrasten</span>
+      <label class="check"><input type="checkbox" id="bgToggle" checked> Spielbild zeigen</label>
+    </div>
+  </section>
+
+  <aside class="right" id="props"></aside>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalText">
+    <p id="modalText"></p>
+    <div class="row2"><button id="modalNo" type="button">Abbrechen</button><button id="modalYes" class="primary" type="button">OK</button></div>
+  </div>
+</div>
+
+<script src="/widgets.js"></script>
+<script src="/editor.js"></script>
+</body>
+</html>

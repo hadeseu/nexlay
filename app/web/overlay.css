@@ -1,0 +1,68 @@
+/* Gemeinsame Optik der Bausteine (Editor und OBS) */
+@property --a { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+.w { position: absolute; }
+.w > * { position: absolute; inset: 0; }
+
+.cam-glow { position: absolute; inset: 0; filter: drop-shadow(0 0 var(--glow) var(--c1)); }
+.cam-ring { position: absolute; inset: 0; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+.cam-tag { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 50%); padding: 6px 20px; font-weight: 900; font-size: 22px; letter-spacing: .2em; white-space: nowrap; }
+.anim-pulse .cam-glow { animation: glowpulse 2.2s ease-in-out infinite; }
+.anim-spin .cam-ring { animation: spin 3.5s linear infinite; }
+.anim-rainbow { animation: hue 5s linear infinite; }
+@keyframes glowpulse { 50% { filter: drop-shadow(0 0 calc(var(--glow) * .3) var(--c1)); } }
+@keyframes spin { to { --a: 360deg; } }
+@keyframes hue { to { filter: hue-rotate(360deg); } }
+
+.txt { display: flex; align-items: center; white-space: pre-wrap; line-height: 1.08; font-weight: 700; }
+.txt.anim-float span { animation: float 3s ease-in-out infinite; display: inline-block; }
+.txt.anim-flicker span { animation: flicker 4s linear infinite; }
+.txt.anim-shine span { background-size: 200% 100% !important; animation: shine 3s linear infinite; }
+@keyframes float { 50% { transform: translateY(-12px); } }
+@keyframes flicker { 0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; } 20%, 24%, 55% { opacity: .35; } }
+@keyframes shine { to { background-position: -200% 0; } }
+
+.goal { display: flex; flex-direction: column; justify-content: center; gap: 8%; font-weight: 700; }
+.goal-head { display: flex; justify-content: space-between; gap: 12px; white-space: nowrap; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+.goal-track { height: 42%; overflow: hidden; box-shadow: inset 0 0 0 2px rgba(255,255,255,.08); }
+.goal-fill { height: 100%; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+
+.alert { display: grid; place-items: center; }
+.alert-card { width: 100%; height: 100%; border-radius: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px; box-sizing: border-box; overflow: hidden; }
+.alert-kicker { letter-spacing: .3em; font-weight: 700; opacity: .85; }
+.alert-name { font-weight: 900; line-height: 1.1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 4px 20px rgba(0,0,0,.35); }
+.alert-sub { font-weight: 600; }
+.alert.ghost { opacity: .45; }
+.alert.show.st-pop .alert-card { animation: pop-in .7s cubic-bezier(.2,1.4,.4,1) both, fade-out .5s ease-in calc(var(--dur) - .5s) forwards; }
+.alert.show.st-slide .alert-card { animation: slide-in .6s cubic-bezier(.2,.9,.2,1) both, slide-out .5s ease-in calc(var(--dur) - .5s) forwards; }
+.alert.show.st-glitch .alert-card { animation: glitch-in .7s steps(1) both, fade-out .4s steps(4) calc(var(--dur) - .4s) forwards; }
+@keyframes pop-in { from { transform: scale(.2) rotate(-6deg); opacity: 0; } }
+@keyframes fade-out { to { transform: scale(.85); opacity: 0; } }
+@keyframes slide-in { from { transform: translateX(-130%); } }
+@keyframes slide-out { to { transform: translateX(130%); } }
+@keyframes glitch-in {
+  0% { opacity: 0; } 10% { opacity: 1; clip-path: inset(10% 0 60% 0); transform: translate(-20px, 0) skewX(20deg); }
+  25% { clip-path: inset(50% 0 20% 0); transform: translate(18px, 0) skewX(-15deg); } 40% { clip-path: inset(0 0 80% 0); transform: translate(-8px, 0); }
+  55% { clip-path: inset(30% 0 30% 0); transform: translate(10px, 0) skewX(8deg); } 70% { clip-path: none; transform: none; filter: hue-rotate(90deg); } 85% { filter: none; }
+}
+
+.timer { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-weight: 700; line-height: 1.05; }
+.timer-label { letter-spacing: .25em; text-transform: uppercase; opacity: .8; }
+.timer-val { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.chat { display: flex; flex-direction: column; justify-content: flex-end; gap: .35em; padding: .7em .8em; box-sizing: border-box; overflow: hidden; line-height: 1.3; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+.chat .msg { overflow-wrap: anywhere; }
+.chat .msg.new { animation: msg-in .35s ease-out; }
+@keyframes msg-in { from { opacity: 0; transform: translateX(-20px); } }
+
+.img { width: 100%; height: 100%; display: block; }
+.img-empty { display: grid; place-items: center; border: 3px dashed rgba(255,255,255,.35); border-radius: 12px; color: rgba(255,255,255,.7); font: 600 24px 'Segoe UI', sans-serif; }
+
+.ticker { overflow: hidden; display: flex; align-items: center; white-space: nowrap; }
+.tk-track { display: inline-flex; animation: ticker linear infinite; }
+.tk-item { flex: none; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cam-ring, .cam-glow, .anim-rainbow, .txt span, .tk-track { animation: none !important; }
+}

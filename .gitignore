@@ -1,0 +1,4 @@
+dist/
+.cache/
+dev-data/
+node_modules/
