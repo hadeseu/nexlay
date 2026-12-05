@@ -492,8 +492,8 @@
     const P = PACKS[k];
     const { c1, c2, bg1, bg2, font: f, body, k: fs } = P;
     const W = (type, x, y, w, h, over) => ({ ...makeWidget(type, x, y, over), w, h });
-    const bg = () => W('box', 0, 0, 1920, 1080, { c1: bg1, c2: bg2, opacity: 100, radius: 0, angle: 135, pattern: P.pattern });
-    const fx = () => P.fx ? [W('fx', 0, 0, 1920, 1080, { kind: P.fx, c1, c2, count: P.fx === 'matrix' ? 60 : P.fx === 'stars' ? 160 : 70, speed: 40, size: 50 })] : [];
+    const bg = () => ({ ...W('box', 0, 0, 1920, 1080, { c1: bg1, c2: bg2, opacity: 100, radius: 0, angle: 135, pattern: P.pattern }), locked: true });
+    const fx = () => P.fx ? [{ ...W('fx', 0, 0, 1920, 1080, { kind: P.fx, c1, c2, count: P.fx === 'matrix' ? 60 : P.fx === 'stars' ? 160 : 70, speed: 40, size: 50 }), locked: true }] : [];
     const title = (text, y, size) => W('text', 120, y, 1680, Math.round(size * 1.5), { text, font: f, size: Math.round(size * fs), c1, c2, glow: P.glow ? 20 : 0, spacing: 4, anim: P.textAnim, weight: '900' });
     const sub = (text, y) => W('text', 160, y, 1600, 90, { text, font: body, size: Math.round(44 * (fs > 1.15 ? 1.1 : 1)), c1: P.text, c2: P.text, glow: 0, spacing: 1, weight: '500' });
     const ticker = () => W('ticker', 0, 1016, 1920, 64, { font: body, size: 28, color: c1, bg: bg1, bgOpacity: 85 });
@@ -532,7 +532,10 @@
           p[k] = typeof d === 'number' ? (Number.isFinite(+v) ? +v : d) : typeof d === 'boolean' ? (typeof v === 'boolean' ? v : d) : (typeof v === 'string' ? v.slice(0, 2000) : d);
         }
         const n = (v, d) => Number.isFinite(+v) ? Math.round(+v) : d;
-        return { id: uid(), type: w.type, x: n(w.x, 0), y: n(w.y, 0), w: Math.max(20, n(w.w, T.w)), h: Math.max(20, n(w.h, T.h)), hidden: !!w.hidden, p };
+        const o = { id: uid(), type: w.type, x: n(w.x, 0), y: n(w.y, 0), w: Math.max(20, n(w.w, T.w)), h: Math.max(20, n(w.h, T.h)), hidden: !!w.hidden, p };
+        if (w.locked) o.locked = true;
+        if (typeof w.name === 'string' && w.name.trim()) o.name = w.name.trim().slice(0, 40);
+        return o;
       })
     }));
   }

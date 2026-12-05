@@ -14,6 +14,8 @@
   <div class="brand"><img class="logo" src="/logo.svg" alt=""><span>Nexlay</span><span id="ver" class="ver" title="Klicken, um nach Updates zu suchen" role="button" tabindex="0"></span></div>
   <nav class="scenes" id="scenes" aria-label="Szenen"></nav>
   <div class="top-actions">
+    <span id="saved" class="saved" data-st="ok" aria-live="polite">Gespeichert</span>
+    <button id="palBtn" class="search" type="button" title="Jede Funktion finden (Strg+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Suchen<kbd>Strg K</kbd></button>
     <button id="updateBtn" class="update" type="button" hidden>Update installieren</button>
     <button id="undo" class="icon" type="button" title="Rückgängig (Strg+Z)" aria-label="Rückgängig">↶</button>
     <button id="redo" class="icon" type="button" title="Wiederholen (Strg+Y)" aria-label="Wiederholen">↷</button>
@@ -65,13 +67,27 @@
     <div class="viewport" id="viewport">
       <div class="stage-wrap" id="stageWrap">
         <div class="stage" id="stage"></div>
+        <div class="gridov" aria-hidden="true"></div>
+        <div class="safeov" aria-hidden="true"><span>Sicherer Bereich</span></div>
+        <div class="marquee" id="marquee"></div>
         <div class="guide v" id="gv"></div>
         <div class="guide h" id="gh"></div>
       </div>
+      <div class="spacer" id="spacer"></div>
     </div>
     <div class="hintbar">
-      <span>Ziehen zum Verschieben · Ecken für Größe · Shift hält Seitenverhältnis · Alt ohne Einrasten</span>
-      <label class="check"><input type="checkbox" id="bgToggle" checked> Spielbild zeigen</label>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button type="button" id="zoomOut" title="Verkleinern (Strg −)" aria-label="Verkleinern">−</button>
+        <button type="button" id="zoomLbl" class="zl">100 %</button>
+        <button type="button" id="zoomIn" title="Vergrößern (Strg +)" aria-label="Vergrößern">+</button>
+      </div>
+      <div class="toggles">
+        <label class="check" title="An Kanten, Mitten und anderen Bausteinen einrasten (Alt beim Ziehen schaltet kurz aus)"><input type="checkbox" id="optSnap"> Einrasten</label>
+        <label class="check" title="Raster zeigen und daran einrasten (G)"><input type="checkbox" id="optGrid"> Raster</label>
+        <label class="check" title="Rand, der auf allen Bildschirmen sichtbar ist"><input type="checkbox" id="optSafe"> Sicherer Bereich</label>
+        <label class="check"><input type="checkbox" id="bgToggle" checked> Spielbild</label>
+      </div>
+      <button type="button" id="helpBtn" class="ghost" title="Alle Tastenkürzel (?)">Tastenkürzel <kbd>?</kbd></button>
     </div>
   </section>
 
@@ -83,6 +99,54 @@
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalText">
     <p id="modalText"></p>
     <div class="row2"><button id="modalNo" type="button">Abbrechen</button><button id="modalYes" class="primary" type="button">OK</button></div>
+  </div>
+</div>
+
+<div class="ctx" id="ctx" role="menu" hidden></div>
+<div class="readout" id="readout" hidden></div>
+<div class="modal pal" id="palette" hidden>
+  <div class="palbox" role="dialog" aria-label="Funktion suchen">
+    <div class="palin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="palIn" type="text" placeholder="Was willst du machen? z. B. Text, Raster, Pause, zentrieren …" autocomplete="off" spellcheck="false" aria-label="Funktion suchen"></div>
+    <ul id="palList" class="pallist"></ul>
+    <div class="palfoot"><span><kbd>↑</kbd><kbd>↓</kbd> auswählen</span><span><kbd>Enter</kbd> ausführen</span><span><kbd>Esc</kbd> schließen</span></div>
+  </div>
+</div>
+<div class="modal" id="help" hidden>
+  <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Tastenkürzel</h2>
+    <div class="keys">
+      <section><h4>Auswählen</h4>
+        <p><span>Mehrere auswählen</span><span><kbd>Shift</kbd> + Klick</span></p>
+        <p><span>Auswahlrahmen</span><span>Auf leerer Fläche ziehen</span></p>
+        <p><span>Alles auswählen</span><span><kbd>Strg</kbd> <kbd>A</kbd></span></p>
+        <p><span>Auswahl aufheben</span><span><kbd>Esc</kbd></span></p>
+      </section>
+      <section><h4>Bearbeiten</h4>
+        <p><span>Kopieren · Einfügen</span><span><kbd>Strg</kbd> <kbd>C</kbd> · <kbd>V</kbd></span></p>
+        <p><span>Ausschneiden</span><span><kbd>Strg</kbd> <kbd>X</kbd></span></p>
+        <p><span>Duplizieren</span><span><kbd>Strg</kbd> <kbd>D</kbd></span></p>
+        <p><span>Löschen</span><span><kbd>Entf</kbd></span></p>
+        <p><span>Rückgängig · Wiederholen</span><span><kbd>Strg</kbd> <kbd>Z</kbd> · <kbd>Y</kbd></span></p>
+        <p><span>Format kopieren · einfügen</span><span><kbd>Strg</kbd> <kbd>Shift</kbd> <kbd>C</kbd> · <kbd>V</kbd></span></p>
+      </section>
+      <section><h4>Anordnen</h4>
+        <p><span>Verschieben</span><span><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> (mit <kbd>Shift</kbd> 10 px)</span></p>
+        <p><span>Nach vorne · hinten</span><span><kbd>Bild↑</kbd> · <kbd>Bild↓</kbd></span></p>
+        <p><span>Ganz nach vorne · hinten</span><span><kbd>Shift</kbd> + <kbd>Bild↑</kbd> · <kbd>Bild↓</kbd></span></p>
+        <p><span>Sperren · Ausblenden</span><span><kbd>L</kbd> · <kbd>H</kbd></span></p>
+        <p><span>Seitenverhältnis halten</span><span><kbd>Shift</kbd> beim Ziehen an Ecken</span></p>
+        <p><span>Ohne Einrasten ziehen</span><span><kbd>Alt</kbd> beim Ziehen</span></p>
+      </section>
+      <section><h4>Ansicht</h4>
+        <p><span>Funktion suchen</span><span><kbd>Strg</kbd> <kbd>K</kbd></span></p>
+        <p><span>Zoomen</span><span><kbd>Strg</kbd> + Mausrad · <kbd>Strg</kbd> <kbd>+</kbd> <kbd>−</kbd></span></p>
+        <p><span>Einpassen · 100 %</span><span><kbd>Strg</kbd> <kbd>0</kbd> · <kbd>Strg</kbd> <kbd>1</kbd></span></p>
+        <p><span>Ansicht verschieben</span><span><kbd>Leertaste</kbd> + Ziehen · Mausrad-Klick</span></p>
+        <p><span>Raster an/aus</span><span><kbd>G</kbd></span></p>
+      </section>
+    </div>
+    <div class="row2" style="margin-top:18px"><button id="helpClose" class="primary" type="button">Alles klar</button></div>
   </div>
 </div>
 
